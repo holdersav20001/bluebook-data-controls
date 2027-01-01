@@ -1,0 +1,109 @@
+#detail .catalogue-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+  margin: 12px 0;
+}
+#detail .catalogue-record {
+  display: inline-block;
+  max-width: 100%;
+  padding: 3px 5px;
+  text-align: left;
+  white-space: normal;
+  overflow-wrap: anywhere;
+}
+#detail .catalogue-table {
+  max-width: 100%;
+  overflow-x: auto;
+  margin-block: 12px;
+}
+#detail .catalogue-table .mini {
+  margin: 0;
+}
+#detail .catalogue-table .mini td {
+  vertical-align: top;
+  overflow-wrap: anywhere;
+}
+#detail .catalogue-table th {
+  white-space: nowrap;
+}
+#detail [data-cat-panel] h3 {
+  overflow-wrap: anywhere;
+}
+#detail [data-cat-panel] .facts dd {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+#detail [data-cat-panel] .tag {
+  margin: 2px 0;
+}
+#detail [data-cat-panel] .mini input[type="checkbox"] {
+  accent-color: var(--blue);
+}
+#detail .catalogue-attribute {
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  min-height: 30px;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  white-space: nowrap;
+}
+#detail .catalogue-table td:has(.catalogue-attribute),
+#detail .catalogue-table td > code {
+  white-space: nowrap;
+}
+#detail .catalogue-table td:has(.catalogue-attribute) + td {
+  min-width: 60px;
+}
+#detail{container-type:inline-size}
+#detail .schema-records td{vertical-align:middle}
+#detail .schema-records td:nth-child(8){min-width:210px}
+@container(min-width:830px){
+ #detail .facts{grid-template-columns:repeat(3,minmax(85px,.65fr) minmax(120px,1.35fr));background:#f6f9fd;border-radius:7px;padding:14px;gap:14px}
+ #detail .mini{font-size:14px}
+}
+
+#detail .schema-records td:nth-child(n+4):nth-child(-n+7){white-space:nowrap}
+#detail .schema-records td:nth-child(2){font-family:var(--mono);font-size:12px}
+#detail .schema-records .assignment{display:flex;align-items:center;gap:6px;padding:1px 0;color:var(--ink)}
+#detail .schema-records .assignment:hover{color:var(--blue)}
+#detail .schema-records .assignment code{white-space:nowrap}
+#detail .schema-records .catalogue-table{max-height:58vh;overflow:auto}
+#detail .schema-records th{position:sticky;top:0;z-index:1}
+#detail .schema-records tbody tr:hover{background:#f7faff}
+#detail .schema-records td:last-child{max-width:190px}
+dialog.spec-editor{width:min(1160px,96vw)}
+.spec-editor .stack{grid-template-columns:repeat(auto-fit,minmax(min(220px,100%),1fr));gap:15px}
+.spec-editor .schema-editor,.spec-editor [data-add-field]{grid-column:1/-1}
+.spec-editor [data-add-field]{justify-self:start}
+.schema-editor{overflow:auto;max-height:48vh}
+.schema-editor th{position:sticky;top:0;z-index:1}
+.schema-editor td{padding:4px}
+.schema-editor input,.schema-editor select{width:100%;min-width:95px}
+.schema-editor td:first-child input{min-width:175px;font-family:var(--mono);font-size:13px}
+.schema-editor td:first-child{width:30%}
+.schema-editor td:last-child button{color:var(--red)}
+
+.coverage-summary,.coverage-tools{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.coverage-summary strong{font-size:18px;margin-right:10px}
+.coverage-tools{border-top:1px solid var(--line);padding-top:15px}
+.coverage-tools h3{margin:0 auto 0 0}
+.coverage-tools input{flex:1 1 210px;max-width:360px}
+.coverage-tools select{width:auto}
+.coverage-tools span{color:var(--muted)}
+.coverage-fields td>div+div{margin-top:6px}
+.coverage-fields .mini td{min-width:115px;padding:10px 8px}
+.coverage-fields .mini td:first-child{min-width:48px;text-align:center}
+.coverage-fields .mini td:nth-child(4){min-width:185px}
+.coverage-fields .mini td:nth-child(5){min-width:230px}
+.coverage-fields .mini td:last-child .btn{margin:0 4px 4px 0;white-space:nowrap}
+.coverage-fields input[type=checkbox]{width:16px;height:16px}
+#detail:has(.coverage-fields){display:flex;flex-direction:column}
+#detail:has(.coverage-fields)>*{flex-shrink:0}
+#detail>.coverage-fields{flex:1 0 180px;display:flex;flex-direction:column;min-width:0}
+#detail .coverage-fields .catalogue-table{flex:1 1 0;min-height:0;overflow:auto;margin:0}
+.coverage-fields .mini th{position:sticky;top:0;z-index:1}
+.coverage-fields tr:hover{background:var(--soft)}
+

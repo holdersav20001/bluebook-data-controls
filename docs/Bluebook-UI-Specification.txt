@@ -1,0 +1,289 @@
+INSTRUCTIONS FOR THE IMPLEMENTING AGENT
+
+Recreate the Bluebook V2 application using our approved workplace technology stack. Work in a separate directory or branch. Use synthetic data only. Implement all 17 views, prioritising Incidents, Coverage, file specifications and control assignments. Preserve the full-page workflows. Flag policy assumptions for business approval. Do not deploy, connect to production or start AWS jobs. Use the UI specification and measured column lists below to reproduce the design without images. Return setup instructions, a runnable build, test results, screenshots and any differences from the brief.
+
+Bluebook V2 | Data Controls
+Reconstruction brief • 31 December 2026
+
+Build a data-quality operations and maintenance workspace. An operator should be able to identify which datasets deteriorated, inspect the exact checks involved, and decide whether to investigate. A maintainer should be able to define reusable controls, attach them to fields and review policy coverage. This brief describes the current V2 prototype.
+
+Interaction and appearance
+
+- Use a fluid desktop workspace. At 1440 × 900 the expanded left navigation is about 202 px wide. A 56 px top bar contains breadcrumbs, pin, global search and a focus toggle. Use 18–20 px main padding. Support collapsing the rail, full-width focus mode and narrower windows. Avoid fixed-height dashboard boxes.
+- White surfaces against #f3f6fa, ink #172b43, secondary text #52657b, border #dce4ed, action blue #075ec8. Barlow 15 px medium for body text, 24–32 px bold page headings and JetBrains Mono for codes. Use compact tinted labels with visible text for Green (#147347), Amber (#895100) and Red (#b52538).
+- Lists have compact summary counts, search, filters, configurable columns, grouping, sorting, density, saved views and filtered CSV export. Keep the first column visible when scrolling. Virtualise rows. Use keyboard navigation, labelled controls and visible focus. Ctrl K searches the workspace.
+- Selecting a record replaces the list with a full-width page. Never use a side drawer for record details. Provide a back button, Escape and browser history. Restore the original search, filters and scroll. Use a centred form for focused edits and confirmations. No changes on view, preview or cancellation.
+- Reproduce the 17 pages below. Keep the four navigation sections in this order. Route names follow the hash and slash.
+
+Operations
+
+1. Status changes (overview). Default landing page. Group results by run and dataset, then separately by attribute. For each scope use the worst scored control, Red over Amber over Green. Ignore unscored results when aggregating. A whole-file check contributes to the file only. Compare with that scope’s previous scored run. A first result is a baseline. Show changes only, including improvements. Filter by scope, transition, latest run, date, owner and dataset. A different set of checks is a coverage warning. Keep job execution status separate.
+2. Incidents (incidents). One row per run ID and dataset with at least one Amber or Red check, even when the colour is unchanged. Start with run date, dataset, exceptions out of all recorded controls, Red and Amber counts, file transition, affected attributes, change count and investigations. Sort newest first. Each failing assignment counts once. The file and its affected fields can each change status independently. Preserve same-day retries as separate runs. Select a row for a full-page breakdown of all field and file outcomes, previous and current rates, missing checks, run metadata, control links and investigation actions. Show unavailable counts as a dash. Preserve the separate Tracked incidents queue for ownership, notes, status and older cases.
+3. Investigations (investigations). Opening a case is optional. Select the file or an individual attribute. Capture owner, priority and optional note. Snapshot the evidence and link the incident. Reuse an existing case for the same scope and run comparison. Record a decision and reason. Confirmed regressions require later green evidence covering the original checks before closure. Keep notes and closure history.
+4. Jobs (jobs). One control job per file, Oracle or PostgreSQL table, S3 target or other table. Show the target, owner, approved and pending assignments, plan preview, exclusions and run history. AWS EventBridge owns scheduling outside the UI.
+5. Runs (runs). Inspect execution, results, lineage, manifests and searchable evaluation history. No operator job launch, shift handover, file delivery or delivery scheduling screens.
+
+Catalogue
+
+6. File specifications (files). Include source, location, version, owner, classification, tags and publication status. Schema shows ordinal, attribute, type, length, precision, scale, nullability, approved and pending controls, pass rates and tags. Provide links, results, profile, lineage and history views. Support draft edits, comparison and publication.
+7. Attributes (attributes). Search across files or scope to one file. Distinguish inherited and directly assigned tags. Expose schema details and links to controls, classification and status history.
+8. Data controls (controls). A generic versioned definition contains code, name, category, description, operator and typed parameter schema. Edit control is visible in the grid and record header. Editing creates a pending version. Existing links remain pinned until explicitly updated and approved.
+9. Control links (links). Bind a definition version to a published specification version, field or supported file scope. Enter actual parameter values, thresholds and scope here. Include revision, active state, status and history. Edit link changes one assignment. Edit control changes the shared definition. Use approved operators, never execute descriptions or arbitrary code.
+10. Tags (tags). Make file and attribute classifications searchable, with bulk tagging and inherited tags visible.
+11. Lineage (lineage). Show upstream dependencies and downstream impact separately from quality results.
+
+Governance
+
+12. Coverage (coverage). One row per dataset. Show attribute count, percentage, required checks, covered checks, gaps, pending checks, manual reviews and fields without policy. Open a full-page attribute table with filter, search, check states, tags and approved or pending links. Preview missing assignments for selected files or fields. Commit only after confirmation and create pending links. Do not duplicate existing links.
+13. Approvals (approvals). Review pending definitions, assignments, file versions and classification requests. Record decisions. Never run a pending assignment.
+14. Change requests (changes). Preserve request history and review state.
+15. Audit history (audit). Record time, actor, action, subject and details.
+
+Administration
+
+16. Teams (teams). Show ownership and links to file and incident queues.
+17. Notifications (notifications). Local incident inbox with read state.
+
+Demo assumptions requiring business review
+
+Coverage takes the union of file and attribute tags. Business key requires Not Null and Unique. Critical data element requires Not Null. Business date requires Date between. Monetary or Financial requires a numeric range. Deduplicate requirements for the same attribute. A matching active approved assignment covers the check. Otherwise a pending match counts as pending. Missing date or monetary checks need manual parameters. Other missing required checks count as gaps. No applicable policy is separate. Coverage equals 100 × covered checks / required checks. When the denominator is zero show No policy.
+
+These mappings, worst-colour aggregation, example thresholds and recovery rules are prototype assumptions. Obtain business decisions before production. A configurable, versioned policy catalogue with approvals, effective dates, exemptions and reasons is a proposed enhancement. It is absent from this version. Demo tags and generated portfolio data are illustrative.
+
+Data and integration contract
+
+- Preserve stable dataset and attribute identifiers, versioned specifications, versioned definitions and assignment revisions. Persist owners, tags, decisions and the original evidence. Use run ID plus target and assignment ID for result identity. Record batch date, start/end times, execution status, version references, pass rate, row and violation counts, thresholds and quality status. When timestamps are absent the demo assumes newest-first storage within a date.
+- Build one immutable plan for one target and date from active, approved, effective links to approved control versions and published file versions. Validate field types and parameters. A plan contains typed operators such as not_null, unique, date_between, age_between, byte_length, range and allowed_values. Unsupported configurations must fail validation. Read the target once in Glue and evaluate the eligible controls. Map each result back to the originating link and revision.
+- The local demo has no live AWS connection. Production work includes EventBridge orchestration, plan storage, result ingestion, retry deduplication, permissions, audit retention, secret management and controls for sensitive data. Separate publisher and approver roles. Use server-side pagination and filtering for high-volume history. Do not deploy the demo server as a workplace service.
+
+Acceptance examples
+
+- Three checks on one file. policy_number has one Red and one Green result. premium has one Amber result. Yesterday the file and policy_number were Amber and premium was Green. Expect one incident row, two exceptions of three, two affected attributes and three status changes. Successful execution can coexist with Red quality.
+- One Business key, two Business dates and one Monetary attribute with no links require five checks. Expect two gaps, three manual reviews and 0% coverage. A pending link must not raise coverage. Approval of one required check gives 20%. An extra untagged attribute does not change the denominator.
+- With hundreds of targets, verify search, multi-select, resizing, scrolling, back navigation and full-page detail at 1280 × 800 and 1920 × 1080. Verify file and attribute case creation independently. Check that changing the definition leaves existing versions pinned. Show evidence for every tested flow and list any differences.
+
+
+UI IMPLEMENTATION SPECIFICATION
+
+TYPOGRAPHY AND HIERARCHY
+
+
+Font files and fallback order
+Use the regular-width Barlow family. The prototype loads local WOFF2 files barlow-400, barlow-500, barlow-600 and barlow-700. Use Regular 400, Medium 500, SemiBold 600 and Bold 700. Barlow Condensed is unused. The main fallback is Arial then sans-serif. Inside the grid use system-ui then sans-serif.
+JetBrains Mono Regular 400 comes from jetbrains-mono-400.woff2. The internal family name is JetBrains. Use monospace as fallback. The handoff documents describe the fonts. Obtain them from an approved workplace font library and load them before comparing line breaks.
+
+Text styles in CSS pixels
+Body | Barlow 500 at 15 with line height 1.38 (20.7 px). Enable tabular numerals. Remove default margins on headings, paragraphs and definition lists.
+Page heading | Bold, clamp(24px, 1.65vw, 32px), line height 1.16 and tracking -0.025em. This computes to 24 at 1440 wide and 31.68 at 1920. Use 22 at 799 wide and below.
+Record title and second-level heading | 21 bold. Section heading 16 bold. Brand 20 bold with -0.03em tracking. Subtitle 14 medium, muted, 5 below the page title.
+Navigation | Group labels 11 bold uppercase with 0.11em tracking. Items 14 semibold. Top bar 14. Environment label 13. Pin glyph 19.
+Metric | Label 14 semibold. Value 26 bold, line height 1.2. Incident summary emphasis 17 bold. Coverage summary emphasis 18 bold.
+Grid | Body 15 medium with 1.25 line height. Frozen primary cells bold. Header buttons 14 bold. Footer 13. Record tables 13, increasing to 14 when the detail container reaches 830 wide.
+Forms | Labels 14 semibold. Inputs inherit the label size at weight 500. Tabs and heading actions 14 semibold. Status tags 12 semibold with line height 1.45.
+Identifiers | Code and monospace spans use 0.89em at weight 400. Schema field names 12 and schema editor names 13 monospace. Shortcut keycaps 11. The small inline Edit control button uses system-ui at 12/16 semibold.
+
+COLOUR, ICONS AND INTERACTION STATES
+
+
+Surfaces and text
+Canvas #F3F6FA | Navigation, top bar, grid, panels and forms #FFFFFF | Dividers #DCE4ED | Soft button fill #EEF4FA | Body #172B43 | Secondary #52657B | Links and primary actions #075EC8. Use flat surfaces with thin borders. Reserve shadows for overlays.
+Grid text #1D3047 | Grid muted #526681 | Grid links #155EAC | Header #EDF3FA | Alternate rows #F9FBFD | Hover or focus within row #EDF5FC | Selected row #E8F3FF | Footer #F6F9FC.
+
+Status labels and indicators
+Green #147347 on #E3F7EC | Amber #895100 on #FFF2D7 | Red #B52538 on #FFEAED | Blue #075EC8 on #E7F2FF | Neutral #445A72 on #EDF1F6.
+Build the label as a single line with a 6 by 6 square in the text colour, square radius 2, gap 6, padding 2 vertically and 7 horizontally, corner radius 4. Always show text. For a transition, place the previous and current labels on either side of a right arrow. An unchanged file shows one label.
+Coverage meter | 42 by 6, radius 2, track #E1E8F0, proportional fill #168660. Downstream impact uses #4480C9. Keep the numeric value beside the meter.
+
+Controls and focus
+Standard button | 1 px border #C8D4E1, radius 6, padding 7 by 11, gap 7. Hover #EEF5FF with blue text. Primary #075EC8 with white text, darkening to #004DA9 on hover. Links underline on hover. Error and destructive text use red. Focus outline 2 px #1875DC offset 1. Grid focus uses #207BD0 offset -2.
+
+Icon construction
+Use inline outline icons at 18 by 18 on a 24-unit canvas, stroke 1.75, rounded ends and joins, no fill, inheriting text colour. Pair each with a visible label or accessible name. The 30 px blue brand tile uses a 32-unit square, radius 7, fill #116ADF, three white squares and a check at bottom right.
+
+PAGE STRUCTURE AND RESIZING
+
+
+Resting list view, top to bottom
+Fill the dynamic viewport height. Use border-box sizing. Hold a white navigation rail at left and let the right stage grow. In the stage stack the top bar, heading with right-aligned actions, optional summary strip and one flexible grid. Give flexible descendants zero minimum width and height where needed. Keep the grid scroll region independent of navigation.
+Rail width is clamp(198px, 14vw, 246px). The top brand and stage bar align at 56 high, with 18 horizontal padding and 12 gap. Navigation entries are clamp(30px, 3.6vh, 42px) high with 10 horizontal padding, 11 icon gap and radius 6. Active entry #075EC8 on #E5F0FF. Keep the operator identity below the scrolling nav. Compact mode uses a 66 px icon rail.
+Top bar order | Toggle rail, section / page breadcrumb, pin, flexible space, workspace search, environment and focus toggle. Search width clamp(220px, 25vw, 460px). Its Ctrl K keycap sits on the right. Environment has a 7 px green dot that turns amber during save.
+Main padding clamp(12px, 1.35vw, 26px). Vertical gap 15. The heading balances title and subtitle at left with wrapping actions at right. The main grid or record area has a 320 minimum height. Focus mode hides the rail, heading and metrics.
+
+Responsive rules
+Height at most 850 | Top and brand 48 high. Main gap 10. Compact navigation group margins. Metric padding 8 by 14 and value 22.
+Width at most 1050 | Hide the environment. At 799 or less collapse navigation into a 220 wide overlay below a 48 high bar. Hide breadcrumb and keycap. Let search grow, wrap the heading and reduce metric labels to 12, values to 20 and padding to 7 by 10. This overlay is for navigation only.
+Grid container at most 760 | Toolbar padding 6, gap 4, text 13 and buttons at least 31 high. Viewport at most 650 | Put search on its own row and reduce column headers to 39 high. At viewport width 1800 or greater use 22 detail padding and 14 grid toolbar padding.
+
+DATA GRID AND SUMMARY STRIP
+
+
+Summary strip
+Use one white wrapping strip with 1 px border, 9 px radius and no gaps. Let each item grow from its content width. Left-align label over value with 2 px gap, 12 by 18 padding and a divider on the right. Selected filter uses #E8F2FF with an inset 3 px blue bottom rule. Hide an empty strip. Distinguish filterable counts from informational totals in the workplace implementation.
+
+Grid anatomy
+White, 9 px radius, 1 px border, minimum height 260. Toolbar, optional settings panel, scrolling table and footer form one unit. Toolbar order is Search records, Filters, Columns, Display, flexible space, Views, Save view, Export CSV. Use 10 padding, gap 6 and 14 text. Local search width is 25% of the grid width clamped to 140-330. Controls have a 34 minimum height, radius 5 and border #CCD8E5.
+Expand settings directly under the toolbar with background #F7FAFF, padding and gap 12, maximum height 34vh and internal scroll. Column choices wrap on a minimum 170 width. Preserve the grid underneath.
+
+Row and column behaviour
+Sticky header 42 high. Pin the optional 42 selection track and first data column on the left. Selection checkboxes are 15 square. Other columns share spare width equally above their minimums. When their sum exceeds the viewport, scroll horizontally within the table. Use 12 horizontal cell padding, gap 6 and bottom rules. Keep list values single-line and ellipsise overflow. Align numbers right.
+Compact rows 31, standard 40, comfortable 51. Virtualise with eight rows of overscan on either side. Scroll region minimum 150 high. Footer minimum 34, padding 8 by 12, selection actions at left and record count at right. Make empty results explicit and retain search and filters.
+
+Interaction
+Click a heading to sort, Shift-click to combine. Resize via an 8 px handle or 12 px arrow-key steps, normally bounded to 72-720. Arrow keys move focus. Home and End reach row edges, Ctrl with Home or End reaches grid edges. Page Up and Down move by page. Enter opens a row, Space toggles selection. Buttons and checkboxes must not open the record.
+
+FULL-PAGE RECORDS AND EDITING
+
+
+Opening a record
+Replace the list and hide its heading and metrics. Keep the rail and top bar unless already in focus mode. The white record fills the available workspace. Use a 1 px border and radius 9. Header padding 13 by 18, gap 18. Place a blue-on-soft back button first, then the ellipsised title, then any persistent edit action at the far right. Wrap header actions on narrow screens.
+The detail body scrolls independently with padding 18 and a 14 gap between sections. Tab buttons wrap, with gap 4, padding 7 by 9, a shared bottom line and a 2 px blue inset underline on the active tab. Catalogue action groups wrap with gap 6 and 12 vertical margin.
+
+Metadata and detail tables
+Use paired labels and values. At 830 or more available detail width, display three pairs per row. Label minimum 85 with 0.65 share, value minimum 120 with 1.35 shares. Add 14 padding and gap, fill #F6F9FD, radius 7. Narrower containers auto-fit label and value pairs with minimums 95 and 150. Values are semibold.
+Detail tables use the full width, collapsed borders, left alignment, padding 7 by 5 and muted headers on the canvas colour. Use local scrolling for wide content. Incident tables use 9 by 10 padding, single-line cells and sticky headers within a 55vh maximum scroll area.
+
+Edit and confirmation dialogs
+Centre a white dialog, width min(620px, 95vw), maximum height 92dvh, radius 11 and padding 22. Use a shadow with offsets 0 and 16, blur 56 and colour #10264138. Backdrop #10263E63. Title left, close icon right. Gap 20 after header and before footer. Stack form groups with gap 13 and place labels 5 above fields. Align Cancel then primary submit at right.
+Focus the first input. Escape, Cancel or close discards unsaved form input. Keep invalid forms open with an inline error above the footer. Show save feedback at bottom centre, 24 from the edge, dark ink fill, white text, radius 6. Surface stale-write conflicts explicitly. Never imply success after a rejected save.
+
+INCIDENTS AND COVERAGE LAYOUTS
+
+
+Incidents list
+Lead with Run date, Dataset and Exceptions. Show exceptions as a bold numerator followed by "of" and the total. The Red and Amber columns show tinted counts when positive and plain zero otherwise. File status uses an arrow only for an actual transition. Keep attribute and investigation counts accessible when the row is scrolled horizontally.
+
+Incident detail, in reading order
+Header shows dataset then date. Start the body with a wrapping strip containing file status, bold exception ratio, Red, Amber and Green totals, unscored count when present, then affected attribute and change counts pushed to the right. Use 10 gap, 14 bottom padding and a thin divider.
+File and attributes table | Whole file comes first, then attributes ordered by Red count, Amber count and change flag. Columns are Scope, Previous, Current, Change, Exceptions, Red, Amber, Investigation. Show Open investigation where applicable or a link to the existing case and stage.
+Control results table | Attribute, Control, Link, Previous, Current, Violations, Rows checked. Include passing checks. For checks absent now, add a separate table with the prior result. Finish with run metadata and links to dataset history, status changes and specification.
+
+Coverage detail, in reading order
+Header shows file name. Start with Open specification, Control links and Incidents. Follow with covered versus required and percentage, then badges for gaps, pending, manual review and fields without policy. Below, show owner, specification state and version, and inherited tags.
+Place Attributes and controls at left of a wrapping toolbar with search, state selector, visible count and primary Preview policy links. Search grows from 210 to 360 wide. Use the remaining height for a sticky-header table with 180 minimum height. Filtering clears previous selections. With no selection, preview the visible fields.
+Table order | Select, Attribute, Data type with nullability beneath, Policy checks, Approved and pending controls, Direct tags, Actions. Minimum widths 48 for Select, 185 for checks, 230 for controls, 115 otherwise. Use padding 10 by 8, 16 square checkboxes and 6 between stacked links. Show missing checks first. Allow Preview gaps, Configure date, Configure bounds and Add control as appropriate.
+
+CATALOGUE AND OPERATOR WORKFLOWS
+
+
+File specifications and attributes
+Default to Schema. Tabs continue with Links, Results, Profile, Lineage and History. Provide actions above metadata. Show the schema in field order with a sticky header and local scroll limited to 58vh. Columns are selection, Attribute, Data type, Length, Precision, Scale, Nullability, Data controls, Lowest pass and Tags. Leave schema values readable in a single line. Make field names blue underlined links and reserve at least 210 for stacked control assignments. Keep each control code beside its approval status. Show unavailable values as a dash.
+The specification editor can expand to min(1160px, 96vw). Auto-fit 220 minimum field groups with 15 gap. Put the schema editor across all columns. Its table scrolls within 48vh and keeps the header visible. Reserve 30% for field names with an input minimum of 175. The other input minimum is 95.
+
+Definition versus assignment
+Data controls defaults to Definition, followed by Versions and History. Control links defaults to Assignment, followed by Results, Impact and History. Use Edit control on eligible rows and persist it in the record header. Edit link belongs to the assignment. In the definition form show name, category, operator, explanatory text, parameter labels and description. The assignment form holds the target, attribute, scope, thresholds and typed values. Changing operator changes the parameter fields. Show the pending version consequence before saving.
+
+Status changes and investigations
+Lead the change page with target, scope and previous-to-current colour. Place investigation and source navigation actions before the run comparison. The investigation form identifies target, level, change and run above owner, priority and optional initial note. The case page links to the incident and uses Summary, Evidence and Recovery tabs.
+
+Jobs, runs and governance
+Keep job targets and assignments visible together. A plan preview is read-only apart from batch date selection and download. Run detail separates Results from Lineage and manifests. Evaluation history expands to min(1260px, 96vw) and pages through 100 records. Approval decisions show the target and effective date. Require a reason for rejection and leave invalid decisions open for correction.
+
+GRID ORDER | OPERATIONS
+
+Read left to right. Each number is a starting width in CSS pixels. Select is a checkbox column. Allow flexible tracks to expand. Actions sit opposite the page heading. Omit empty action and metric groups.
+
+Status changes    #/overview
+Change 181 | File or table 249 | Attribute 155 | Batch date 116 | Run 111 | Investigation 124 | Owner 152 | Level 105 | Direction 114
+Actions | Investigations, Run history
+Summary | All changes, Latest run, Worsened, Green to Amber, Improved, Files, Attributes
+
+Incidents    #/incidents
+Run date 119 | Dataset 265 | Exceptions 122 | Red 82 | Amber 92 | File status 171 | Affected attributes 164 | Status changes 144 | Investigations 133 | Controls 100 | Green 90 | Unscored 108 | Owner 145 | Run ID 218 | Attributes in exception 240
+Actions | Tracked incidents, Investigations
+Summary | Dataset runs, Datasets, Exceptions, Red controls, Amber controls, Status changes
+
+Investigations    #/investigations
+Investigation 115 | Signal 245 | Stage 158 | Dataset 219 | Owner 140
+Actions | Status changes
+Summary | Evidence captured, Decision recorded, Closed
+
+Control jobs    #/jobs
+File or table 260 | Source 130 | Status 115 | Approved 98 | Pending 95 | Owner 145 | Target 225
+Summary | All targets, Ready, Success, Failed, Blocked, No approved links
+
+Runs    #/runs
+Run 205 | Batch date 145 | Status 115 | Job 160 | Exceptions 120 | Duration 120
+Actions | Evaluation history
+Summary | All runs, Success, Failed, Blocked
+
+GRID ORDER | FILE AND CONTROL CATALOGUE
+
+Read left to right. Each number is a starting width in CSS pixels. Select is a checkbox column. Allow flexible tracks to expand. Actions sit opposite the page heading. Omit empty action and metric groups.
+
+Files    #/files
+Select 42 | File 265 | Source 128 | Domain 115 | Owner 145 | Criticality 96 | Fields 78 | Covered 115 | Tags 145 | Status 110 | Kind 110 | Classification 130
+Actions | New file
+Summary | Files, Published, Tier 1
+
+Attributes    #/attributes
+Select 42 | Attribute 155 | File 190 | Data type 102 | Length 76 | Precision 90 | Scale 70 | Nullability 100 | Approved controls 235 | Pending controls 160 | Classification 155 | Direct tags 155 | Inherited tags 155 | Approved links 155 | Domain 155 | Owner 155
+
+Data controls    #/controls
+Select 42 | Code 210 | Definition 155 | Category 155 | Glue operator 155 | Version 155 | Behaviour 155 | Parameters 155 | Status 110
+Actions | Show legacy demo variants, New control
+
+GRID ORDER | LINKS, TAGS, LINEAGE AND COVERAGE
+
+Read left to right. Each number is a starting width in CSS pixels. Select is a checkbox column. Allow flexible tracks to expand. Actions sit opposite the page heading. Omit empty action and metric groups.
+
+Control links    #/links
+Link 210 | Code 155 | Definition 155 | File 265 | Attribute 185 | Parameters 155 | Revision 155 | Status 110 | Scope 155
+Actions | New link
+Summary | Links, Approved, Pending
+
+Tags    #/tags
+Tag 155 | Files 155 | Attributes 155 | Controls 155
+Actions | New tag
+
+Lineage    #/lineage
+Dataset 230 | Producer 155 | Direct consumers 145 | Upstream datasets 145 | Downstream datasets 155
+
+Coverage    #/coverage
+Select 42 | File 265 | Attributes 110 | Coverage 125 | Required 108 | Covered 104 | Gaps 84 | Pending 99 | Manual review 136 | No policy 111 | Owner 155 | Domain 155 | Criticality 155 | Check states 155 | Policies 155 | File tags 155 | Attribute tags 155
+Summary | All files, Files with gaps, With pending checks, Need manual review, Files with fields outside policy
+
+GRID ORDER | GOVERNANCE AND ADMINISTRATION
+
+Read left to right. Each number is a starting width in CSS pixels. Select is a checkbox column. Allow flexible tracks to expand. Actions sit opposite the page heading. Omit empty action and metric groups.
+
+Approvals    #/approvals
+Type 155 | Record 155 | Change 155 | Status 110
+Summary | Pending
+
+Change requests    #/changes
+Record 155 | Change 155 | Details 155 | Status 110 | Date 155 | Actor 155
+
+Audit history    #/audit
+Recorded 175 | Operator 145 | Action 210 | Record 210 | Details 340
+
+Teams    #/teams
+Team 220 | Files 120 | Jobs 120 | Open incidents 140
+Actions | Add team
+
+Notifications    #/notifications
+Select 42 | Incident 135 | Notification 300 | Team 160 | Priority 115 | Receipt 110
+
+LAYOUT VERIFICATION | INCIDENTS
+
+Measured in Chromium with the initial demo data, expanded desktop navigation, standard density and no open filters. All values are rounded CSS pixels. The table itself is 2193 wide and scrolls inside the grid viewport. These are comparison points. Implement the flexible rules above so different text and window sizes can reflow.
+
+1280 x 800 viewport
+Rail width 198 | Top bar height 48 | Summary height 66 | Toolbar height 55
+Grid starts at x 215, y 203 and measures 1047 x 580. First row starts at y 301. Footer height 34.
+
+1440 x 900 viewport
+Rail width 202 | Top bar height 56 | Summary height 79 | Toolbar height 55
+Grid starts at x 221, y 236 and measures 1200 x 644. First row starts at y 334. Footer height 34.
+
+1920 x 1080 viewport
+Rail width 246 | Top bar height 56 | Summary height 79 | Toolbar height 63
+Grid starts at x 272, y 251 and measures 1622 x 803. First row starts at y 357. Footer height 34.
+
+768 x 900 viewport
+Rail width 0 | Top bar height 48 | Summary height 59 | Toolbar height 47
+Grid starts at x 12, y 243 and measures 744 x 645. First row starts at y 333. Footer height 34.
+
+Review before sign-off
+Check legibility at normal zoom with the workplace fonts loaded. Confirm that resizing a column keeps headings aligned, switching density preserves the selection and a long dataset name remains discoverable. Scroll to the final row and column. Verify that the page itself stays within the viewport.
+Open an incident, return to the filtered list, then open Coverage for a file. Verify keyboard focus, Escape, cancellation, pending states and a file with zero required checks. Compare the UI against this specification even when the reference images are unavailable.
+

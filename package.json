@@ -1,0 +1,13 @@
+{
+  "name": "bluebook-handoff",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "node bluebook-v2/serve.mjs",
+    "test": "node bluebook-v2/status-tests.mjs && node bluebook-v2/glue-tests.mjs",
+    "verify": "node bluebook-v2/verify.mjs"
+  },
+  "engines": {
+    "node": ">=24"
+  }
+}

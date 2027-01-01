@@ -1,0 +1,4820 @@
+{
+  "seedFiles": [
+    {
+      "name": "fact_policy_source",
+      "kind": "Fact",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "policy_number",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 2,
+          "name": "holder_id",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 3,
+          "name": "product_code",
+          "dataType": "string",
+          "nullable": true,
+          "length": 8
+        },
+        {
+          "ordinal": 4,
+          "name": "premium",
+          "dataType": "double",
+          "nullable": true,
+          "precision": 18,
+          "scale": 2
+        },
+        {
+          "ordinal": 5,
+          "name": "date_key",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "name": "fact_policy_clean",
+      "kind": "Fact",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "policy_number",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 2,
+          "name": "holder_id",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 3,
+          "name": "holder_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 120
+        },
+        {
+          "ordinal": 4,
+          "name": "region",
+          "dataType": "string",
+          "nullable": true,
+          "length": 32
+        },
+        {
+          "ordinal": 5,
+          "name": "policy_status",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 6,
+          "name": "effective_date",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 7,
+          "name": "product_code",
+          "dataType": "string",
+          "nullable": true,
+          "length": 8
+        },
+        {
+          "ordinal": 8,
+          "name": "premium",
+          "dataType": "double",
+          "nullable": true,
+          "precision": 18,
+          "scale": 2
+        },
+        {
+          "ordinal": 9,
+          "name": "date_key",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "name": "fact_policy_enriched",
+      "kind": "Fact",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "policy_number",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 2,
+          "name": "holder_id",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 3,
+          "name": "holder_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 120
+        },
+        {
+          "ordinal": 4,
+          "name": "region",
+          "dataType": "string",
+          "nullable": true,
+          "length": 32
+        },
+        {
+          "ordinal": 5,
+          "name": "policy_status",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 6,
+          "name": "effective_date",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 7,
+          "name": "product_code",
+          "dataType": "string",
+          "nullable": true,
+          "length": 8
+        },
+        {
+          "ordinal": 8,
+          "name": "product_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 80
+        },
+        {
+          "ordinal": 9,
+          "name": "risk_class",
+          "dataType": "string",
+          "nullable": true,
+          "length": 24
+        },
+        {
+          "ordinal": 10,
+          "name": "premium",
+          "dataType": "double",
+          "nullable": true,
+          "precision": 18,
+          "scale": 2
+        },
+        {
+          "ordinal": 11,
+          "name": "date_key",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 12,
+          "name": "year",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 4,
+          "scale": 0
+        },
+        {
+          "ordinal": 13,
+          "name": "month",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 2,
+          "scale": 0
+        },
+        {
+          "ordinal": 14,
+          "name": "quarter",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 1,
+          "scale": 0
+        }
+      ]
+    },
+    {
+      "name": "fact_policy_report",
+      "kind": "Fact",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "policy_status",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 2,
+          "name": "product_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 80
+        },
+        {
+          "ordinal": 3,
+          "name": "risk_class",
+          "dataType": "string",
+          "nullable": true,
+          "length": 24
+        },
+        {
+          "ordinal": 4,
+          "name": "policy_count",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 10,
+          "scale": 0
+        },
+        {
+          "ordinal": 5,
+          "name": "total_premium",
+          "dataType": "double",
+          "nullable": true,
+          "precision": 18,
+          "scale": 2
+        },
+        {
+          "ordinal": 6,
+          "name": "avg_premium",
+          "dataType": "double",
+          "nullable": true,
+          "precision": 18,
+          "scale": 2
+        }
+      ]
+    },
+    {
+      "name": "dim_policy",
+      "kind": "Dimension",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "policy_number",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 2,
+          "name": "policy_status",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 3,
+          "name": "effective_date",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        }
+      ]
+    },
+    {
+      "name": "dim_holder",
+      "kind": "Dimension",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "holder_id",
+          "dataType": "string",
+          "nullable": true,
+          "length": 12
+        },
+        {
+          "ordinal": 2,
+          "name": "holder_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 120
+        },
+        {
+          "ordinal": 3,
+          "name": "region",
+          "dataType": "string",
+          "nullable": true,
+          "length": 32
+        }
+      ]
+    },
+    {
+      "name": "dim_product",
+      "kind": "Dimension",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "product_code",
+          "dataType": "string",
+          "nullable": true,
+          "length": 8
+        },
+        {
+          "ordinal": 2,
+          "name": "product_name",
+          "dataType": "string",
+          "nullable": true,
+          "length": 80
+        },
+        {
+          "ordinal": 3,
+          "name": "risk_class",
+          "dataType": "string",
+          "nullable": true,
+          "length": 24
+        }
+      ]
+    },
+    {
+      "name": "dim_date",
+      "kind": "Dimension",
+      "format": "Avro",
+      "version": 1,
+      "status": "Published",
+      "attributes": [
+        {
+          "ordinal": 1,
+          "name": "date_key",
+          "dataType": "string",
+          "nullable": true,
+          "length": 10
+        },
+        {
+          "ordinal": 2,
+          "name": "year",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 4,
+          "scale": 0
+        },
+        {
+          "ordinal": 3,
+          "name": "month",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 2,
+          "scale": 0
+        },
+        {
+          "ordinal": 4,
+          "name": "quarter",
+          "dataType": "integer",
+          "nullable": true,
+          "precision": 1,
+          "scale": 0
+        }
+      ]
+    }
+  ],
+  "seedControls": [
+    {
+      "code": "DC-001",
+      "name": "Not Null",
+      "category": "Completeness",
+      "behavior": "Value must not be null.",
+      "parameters": "None required",
+      "parameterSchema": [],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-002",
+      "name": "Unique",
+      "category": "Uniqueness",
+      "behavior": "Value must not repeat.",
+      "parameters": "None required",
+      "parameterSchema": [],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-003",
+      "name": "DATE between",
+      "category": "Validity",
+      "behavior": "Date must fall inside a range.",
+      "parameters": "From date, To date",
+      "parameterSchema": [
+        {
+          "key": "from",
+          "label": "From date",
+          "type": "date",
+          "required": true
+        },
+        {
+          "key": "to",
+          "label": "To date",
+          "type": "date",
+          "required": true
+        }
+      ],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-004",
+      "name": "AGE between",
+      "category": "Validity",
+      "behavior": "Age must fall between min and max.",
+      "parameters": "Minimum age, Maximum age",
+      "parameterSchema": [
+        {
+          "key": "min",
+          "label": "Minimum age",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "max",
+          "label": "Maximum age",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "status": "Pending",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-005",
+      "name": "Text length",
+      "category": "Validity",
+      "behavior": "Text must match a length rule.",
+      "parameters": "Mode, Length",
+      "parameterSchema": [
+        {
+          "key": "mode",
+          "label": "Mode",
+          "type": "text",
+          "required": true
+        },
+        {
+          "key": "value",
+          "label": "Length",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-006",
+      "name": "Range",
+      "category": "Validity",
+      "behavior": "Number must stay between bounds.",
+      "parameters": "Minimum, Maximum",
+      "parameterSchema": [
+        {
+          "key": "min",
+          "label": "Minimum",
+          "type": "number",
+          "required": true
+        },
+        {
+          "key": "max",
+          "label": "Maximum",
+          "type": "number",
+          "required": true
+        }
+      ],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-007",
+      "name": "Allowed values",
+      "category": "Validity",
+      "behavior": "Value must belong to a list.",
+      "parameters": "Allowed values",
+      "parameterSchema": [
+        {
+          "key": "values",
+          "label": "Allowed values",
+          "type": "list",
+          "required": true
+        }
+      ],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    },
+    {
+      "code": "DC-008",
+      "name": "Custom rule",
+      "category": "Custom logic",
+      "behavior": "Value must satisfy custom logic.",
+      "parameters": "Rule code, configuration",
+      "parameterSchema": [
+        {
+          "key": "ruleCode",
+          "label": "Rule code",
+          "type": "code",
+          "required": true
+        },
+        {
+          "key": "configuration",
+          "label": "Configuration",
+          "type": "text",
+          "required": true
+        }
+      ],
+      "status": "Approved",
+      "version": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "versions": []
+    }
+  ],
+  "seedLinks": [
+    {
+      "id": "link-0001",
+      "controlCode": "DC-001",
+      "controlVersion": 1,
+      "file": "fact_policy_source",
+      "fileVersion": 1,
+      "field": "policy_number",
+      "params": {},
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0002",
+      "controlCode": "DC-005",
+      "controlVersion": 1,
+      "file": "fact_policy_clean",
+      "fileVersion": 1,
+      "field": "policy_number",
+      "params": {
+        "mode": "exact",
+        "value": 10
+      },
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0003",
+      "controlCode": "DC-006",
+      "controlVersion": 1,
+      "file": "fact_policy_source",
+      "fileVersion": 1,
+      "field": "premium",
+      "params": {
+        "min": 0
+      },
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0004",
+      "controlCode": "DC-007",
+      "controlVersion": 1,
+      "file": "dim_policy",
+      "fileVersion": 1,
+      "field": "policy_status",
+      "params": {
+        "values": [
+          "ACTIVE",
+          "LAPSED",
+          "CANCELLED"
+        ]
+      },
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0005",
+      "controlCode": "DC-002",
+      "controlVersion": 1,
+      "file": "fact_policy_clean",
+      "fileVersion": 1,
+      "field": "policy_number",
+      "params": {},
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 3,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 3,
+          "action": "Approved",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        },
+        {
+          "revision": 2,
+          "action": "Retied",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed",
+          "note": "target set to policy_number"
+        },
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed",
+          "note": "linked to fact_policy_clean v1"
+        }
+      ]
+    },
+    {
+      "id": "link-0006",
+      "controlCode": "DC-006",
+      "controlVersion": 1,
+      "file": "fact_policy_report",
+      "fileVersion": 1,
+      "field": "policy_count",
+      "params": {
+        "min": 1
+      },
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0007",
+      "controlCode": "DC-008",
+      "controlVersion": 1,
+      "file": "fact_policy_clean",
+      "fileVersion": 1,
+      "field": "policy_number",
+      "params": {
+        "ruleCode": "reviewed",
+        "configuration": "policy_number must not be null"
+      },
+      "status": "Approved",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": "2026-12-19T16:31:42.109231Z",
+      "approvedBy": "seed",
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    },
+    {
+      "id": "link-0008",
+      "controlCode": "DC-003",
+      "controlVersion": 1,
+      "file": "fact_policy_clean",
+      "fileVersion": 1,
+      "field": "effective_date",
+      "params": {
+        "from": "2024-01-01",
+        "to": "2024-12-31"
+      },
+      "status": "Pending",
+      "active": true,
+      "scope": "Every row",
+      "greenThreshold": 95,
+      "amberThreshold": 90,
+      "revision": 1,
+      "createdAt": "2026-12-19T16:31:42.109231Z",
+      "updatedAt": "2026-12-19T16:31:42.109231Z",
+      "createdBy": "seed",
+      "approvedAt": null,
+      "approvedBy": null,
+      "history": [
+        {
+          "revision": 1,
+          "action": "Created",
+          "at": "2026-12-19T16:31:42.109231Z",
+          "actor": "seed"
+        }
+      ]
+    }
+  ],
+  "profiles": {
+    "RUN-20261221-ac5aed": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e774a7b178c654b272817ff3847b6bcd09fcc3e4e628ef8e8dfd0166bb0a943a",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 19,
+            "min": 1,
+            "max": 25
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261218-fdea11": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "5c32c8a375a6d3802fdbe2bdbb2274a86ed42ab565cf38e2eafbd2951c90a265",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "36bbb9347d66ec778d1fc3d8ce7973be695698aa637cf43697341683bea53274",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 389,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "7f4a1471f79d34f9cf7fd079c2f8c23fe3d797ca9a4b4f3f6fc84adf8a2c16fd",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 45,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 45,
+            "distinct": 360,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "4fd9d6de1e2dafc175478885c801141716774f7046fd33fd2e121823ecefe2d9",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 45,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 45,
+            "distinct": 360,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 50,
+        "fingerprint": "0a7f4d387a625baa47367964c9666a0563fbc38b2ca6c462b5f2ec871d743090",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 15,
+            "min": 1,
+            "max": 22
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": -304.7,
+            "max": 49373.16
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": -304.7,
+            "max": 3824.17
+          }
+        }
+      }
+    ],
+    "RUN-20261221-ff0748": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e774a7b178c654b272817ff3847b6bcd09fcc3e4e628ef8e8dfd0166bb0a943a",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 19,
+            "min": 1,
+            "max": 25
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261221-52087e": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e774a7b178c654b272817ff3847b6bcd09fcc3e4e628ef8e8dfd0166bb0a943a",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 19,
+            "min": 1,
+            "max": 25
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261221-64495e": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e774a7b178c654b272817ff3847b6bcd09fcc3e4e628ef8e8dfd0166bb0a943a",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 19,
+            "min": 1,
+            "max": 25
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261221-1d040e": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e96ae4f7bb66ce15d45866c76b34fa3b35896caaf9fd885c8b084b953d214c7d",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 0,
+            "max": 0
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261221-f2ed16": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "508b4cf48766b9c37f50485f1fb0a8dbd1ffe12bd24d1881a67ca8c1aadb2570",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "ed079793774ef1d262b210ee5bd82590412af1816c8c7e3228b890e2d8ecfeb4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 396,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "350293abdb8be7f17c07bd4fdff7479d289b41c389ddddcee884dbed81c08e4b",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "68525f3a13068eb66bb3f81f95e6c993ad5a3b2604425240f6550aa5e2e4ee39",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000035",
+            "max": "P0000496"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 303,
+            "min": "2024-01-01",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 499,
+            "min": -494.88,
+            "max": 4999.02
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 56,
+        "fingerprint": "e96ae4f7bb66ce15d45866c76b34fa3b35896caaf9fd885c8b084b953d214c7d",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 0,
+            "max": 0
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 50122.05
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 56,
+            "min": -43.61,
+            "max": 4445.47
+          }
+        }
+      }
+    ],
+    "RUN-20261220-60344d": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "ae9d989926ca509290ba7953e306902520ccfcac032efcc9c074d964ab930c3c",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000009",
+            "max": "P0000492"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -491.63,
+            "max": 4998.57
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "f96519f6b04b66d0d095fb3b4c9d2c5f60b8b5f0a7b6e114178d378f9921f2e4",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 383,
+            "min": "2024-01-02",
+            "max": "2026-09-25"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "b6dcb1885dbe326edaa358be93d91c7352d19d9e0cac7d59c9abeba89fd08995",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000009",
+            "max": "P0000492"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 292,
+            "min": "2024-01-06",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -491.63,
+            "max": 4998.57
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "da03cb547816f33bae52908b8bb7d9dbf2acbbfc9f883cc5fa21f0b052b65edd",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000009",
+            "max": "P0000492"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 292,
+            "min": "2024-01-06",
+            "max": "2026-09-25"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -491.63,
+            "max": 4998.57
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 55,
+        "fingerprint": "0a30d67857f6cb80a70bd5f1ff71653e1ee03b2404791a611f464eec08da0f43",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 18,
+            "min": 1,
+            "max": 19
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 55,
+            "min": -442.34,
+            "max": 49441.42
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 55,
+            "min": -442.34,
+            "max": 4966.64
+          }
+        }
+      }
+    ],
+    "RUN-20261219-0f45ee": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "c63a6001f9c74712598b7222e38da998c1f3efea6a70004cd8444645e3f76b4e",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000007",
+            "max": "P0000466"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -485.73,
+            "max": 4987.07
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "45b3f637a7b37a0860d3e47d48bf1fe0fca18e90e85107c525394dcbcbaebd08",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 386,
+            "min": "2024-01-01",
+            "max": "2026-09-26"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "bc5272abb7cff392fec9151cc1097e9f7e26afe68b6977696a28f982276cd32e",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000007",
+            "max": "P0000466"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 296,
+            "min": "2024-01-01",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -485.73,
+            "max": 4987.07
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "3b2e5f8847e2d556a22d70034ba54c9b35fb59e8fbf70fe1b001ca540b1b74d3",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 45,
+            "distinct": 425,
+            "min": "P00000000007",
+            "max": "P0000466"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 115,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 115,
+            "distinct": 296,
+            "min": "2024-01-01",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": -485.73,
+            "max": 4987.07
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 59,
+        "fingerprint": "f5a2dafa94031f2baf02ccc676aa597a6faaf32be008b2a9c69f968748dfbe5c",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 18,
+            "min": 1,
+            "max": 19
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 59,
+            "min": 341.98,
+            "max": 48721.71
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 59,
+            "min": 341.98,
+            "max": 4864.11
+          }
+        }
+      }
+    ],
+    "RUN-20261218-d486f8": [
+      {
+        "file": "fact_policy_source",
+        "rows": 500,
+        "fingerprint": "5c32c8a375a6d3802fdbe2bdbb2274a86ed42ab565cf38e2eafbd2951c90a265",
+        "schemaHash": "542458411937e21b90e5e7bb1a1576d37ed4bf5942ea44d491ee1f120a1adcfc",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "dim_policy",
+        "rows": 500,
+        "fingerprint": "36bbb9347d66ec778d1fc3d8ce7973be695698aa637cf43697341683bea53274",
+        "schemaHash": "dee715648b4522bbfc9d1c47726602a4dd5bf2840bf3893bff2322977c9b5442",
+        "stats": {
+          "policy_number": {
+            "nulls": 0,
+            "distinct": 500,
+            "min": "P000000001",
+            "max": "P000000500"
+          },
+          "policy_status": {
+            "nulls": 0,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 0,
+            "distinct": 389,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          }
+        }
+      },
+      {
+        "file": "dim_holder",
+        "rows": 50,
+        "fingerprint": "da0b59a90b973203dc84a040df06944eb931091128a5da6d540a2a5197897b3c",
+        "schemaHash": "b879f23de5fd5b325c45f7486082e88f794db0d3e28c523c8b5bc9f39b7c6568",
+        "stats": {
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          }
+        }
+      },
+      {
+        "file": "dim_product",
+        "rows": 10,
+        "fingerprint": "4e2b2e7be30b5708a53c697137abb21bda3c2dcce1e5b1ba224603d851dd4073",
+        "schemaHash": "7fac286100c5b2d6a7969fde34f14353e486ef506a6e18cae7be48133dc1312b",
+        "stats": {
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          }
+        }
+      },
+      {
+        "file": "dim_date",
+        "rows": 90,
+        "fingerprint": "3a5816c416d2ea8bdd26b6fa7ccbb102714a9892e46ff9477129bce59856b47b",
+        "schemaHash": "efa4197d7fe8699bf765a4adef9bd8279eb2b05f3069b392ee2034f0db871e0a",
+        "stats": {
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_clean",
+        "rows": 500,
+        "fingerprint": "7f4a1471f79d34f9cf7fd079c2f8c23fe3d797ca9a4b4f3f6fc84adf8a2c16fd",
+        "schemaHash": "ec29f13225c3b23a47027b81c5bb5fd7b16eee39fee959547640adbb009641f9",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 45,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 45,
+            "distinct": 360,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          }
+        }
+      },
+      {
+        "file": "fact_policy_enriched",
+        "rows": 500,
+        "fingerprint": "4fd9d6de1e2dafc175478885c801141716774f7046fd33fd2e121823ecefe2d9",
+        "schemaHash": "04dbe6b925a188aebc9e6486b5185a18788c429d402772f2e3fe520e1da384c6",
+        "stats": {
+          "policy_number": {
+            "nulls": 10,
+            "distinct": 485,
+            "min": "P00000000021",
+            "max": "P0000498"
+          },
+          "holder_id": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": "H001",
+            "max": "H050"
+          },
+          "holder_name": {
+            "nulls": 0,
+            "distinct": 50
+          },
+          "region": {
+            "nulls": 0,
+            "distinct": 5,
+            "min": "Central",
+            "max": "West"
+          },
+          "policy_status": {
+            "nulls": 45,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "effective_date": {
+            "nulls": 45,
+            "distinct": 360,
+            "min": "2024-01-02",
+            "max": "2026-09-26"
+          },
+          "product_code": {
+            "nulls": 0,
+            "distinct": 10,
+            "min": "PROD01",
+            "max": "PROD10"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "premium": {
+            "nulls": 0,
+            "distinct": 498,
+            "min": -499.41,
+            "max": 4990.84
+          },
+          "date_key": {
+            "nulls": 0,
+            "distinct": 90,
+            "min": "2024-01-01",
+            "max": "2024-03-30"
+          },
+          "year": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 2024,
+            "max": 2024
+          },
+          "month": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": 1,
+            "max": 3
+          },
+          "quarter": {
+            "nulls": 0,
+            "distinct": 1,
+            "min": 1,
+            "max": 1
+          }
+        }
+      },
+      {
+        "file": "fact_policy_report",
+        "rows": 50,
+        "fingerprint": "0a7f4d387a625baa47367964c9666a0563fbc38b2ca6c462b5f2ec871d743090",
+        "schemaHash": "77897ded92ff39efed7c70a0bb89966238a6fc6d99db18325117862cf6a48c6b",
+        "stats": {
+          "policy_status": {
+            "nulls": 10,
+            "distinct": 6,
+            "min": "ACTIVE",
+            "max": "UNKNOWN"
+          },
+          "product_name": {
+            "nulls": 0,
+            "distinct": 10
+          },
+          "risk_class": {
+            "nulls": 0,
+            "distinct": 3,
+            "min": "HIGH",
+            "max": "MEDIUM"
+          },
+          "policy_count": {
+            "nulls": 0,
+            "distinct": 15,
+            "min": 1,
+            "max": 22
+          },
+          "total_premium": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": -304.7,
+            "max": 49373.16
+          },
+          "avg_premium": {
+            "nulls": 0,
+            "distinct": 50,
+            "min": -304.7,
+            "max": 3824.17
+          }
+        }
+      }
+    ]
+  },
+  "runs": [
+    {
+      "id": "RUN-20261221-ac5aed",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0007",
+          "code": "DC-008",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261218-fdea11",
+      "date": "2026-12-18",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 98,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 88,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 97,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 99,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0007",
+          "code": "DC-008",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 98,
+          "status": "Green"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261221-ff0748",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0007",
+          "code": "DC-008",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261221-52087e",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0007",
+          "code": "DC-008",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261221-64495e",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261221-1d040e",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 0,
+          "status": "Red"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261221-f2ed16",
+      "date": "2026-12-21",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 0,
+          "status": "Red"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261220-60344d",
+      "date": "2026-12-20",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261219-0f45ee",
+      "date": "2026-12-19",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 91,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 86,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 94,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        }
+      ]
+    },
+    {
+      "id": "RUN-20261218-d486f8",
+      "date": "2026-12-18",
+      "status": "Success",
+      "job": "etl3",
+      "duration": "NaN s",
+      "results": [
+        {
+          "linkId": "link-0001",
+          "code": "DC-001",
+          "file": "fact_policy_source",
+          "field": "policy_number",
+          "rate": 98,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0002",
+          "code": "DC-005",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 93,
+          "status": "Amber"
+        },
+        {
+          "linkId": "link-0003",
+          "code": "DC-006",
+          "file": "fact_policy_source",
+          "field": "premium",
+          "rate": 88,
+          "status": "Red"
+        },
+        {
+          "linkId": "link-0004",
+          "code": "DC-007",
+          "file": "dim_policy",
+          "field": "policy_status",
+          "rate": 97,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0005",
+          "code": "DC-002",
+          "file": "fact_policy_clean",
+          "field": "policy_number",
+          "rate": 99,
+          "status": "Green"
+        },
+        {
+          "linkId": "link-0006",
+          "code": "DC-006",
+          "file": "fact_policy_report",
+          "field": "policy_count",
+          "rate": 100,
+          "status": "Green"
+        }
+      ]
+    }
+  ]
+}
