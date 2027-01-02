@@ -1,5 +1,7 @@
 # Bluebook V2 • Full reference edition
 
+[Platform review and enterprise design priorities](docs/Platform-Review.md) — 20 recommendations, the proposed target architecture and the 15-document plan for the next design phase.
+
 [UI specification (PDF)](docs/Bluebook-UI-Specification.pdf) · [Agent instructions (plain text)](docs/Bluebook-UI-Specification.txt) · [Reference screens](reference/)
 
 [Amazon Neptune and Agentic RAG design proposal](docs/Neptune-GraphRAG.md) — Attribute lineage, incident investigation, policy coverage and a staged implementation plan.
