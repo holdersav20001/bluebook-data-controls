@@ -1,10 +1,10 @@
-# Knowledge graphs and GraphRAG for Bluebook
+# Amazon Neptune and Agentic RAG for Bluebook
 
 For the full ingestion design, see [Automated metadata discovery from AWS Glue, PySpark and dbt](Metadata-Extraction.md). It covers static and runtime extraction, provenance, embedded controls and the pilot plan.
 
 **Status** — Architecture proposal for review. No cloud resources or AI services are configured by this document. All examples are synthetic.
 
-**Recommendation** — Start with Amazon Neptune Database to answer one operational question reliably. When a field deteriorates, which upstream fields could explain it, and which reports may be affected? Show operators the evidence path before introducing AI summaries.
+**Recommendation** — Start with Amazon Neptune Database to answer one operational question reliably. When a field deteriorates, which upstream fields could explain it, and which reports may be affected? Show operators the evidence path first. Then introduce **Agentic RAG** to plan and revise investigations using Neptune, exact result queries, technical evidence and document retrieval.
 
 A **knowledge graph** stores identifiable things and the relationships between them. A **GraphRAG** assistant retrieves a relevant portion of that graph, supporting records and authorised documents, then asks a language model to explain the evidence. Bluebook can use its catalogue directly. It does not need to infer already approved relationships from free text. [Microsoft GraphRAG](https://microsoft.github.io/graphrag/) describes a related approach that extracts relationships and communities from documents.
 
@@ -24,7 +24,7 @@ Incidents shows **one dataset run, two exceptions, two affected attributes and t
 2. Follow the field mapping to the Oracle extract. Show the transformation, mapping version, supplying run and earlier pass rate. Mark missing evidence explicitly.
 3. Select **Assess impact**. List dependent fields, reports and owners. Distinguish potential exposure from verified consumption of this batch.
 4. If several incidents share the same mapped source and batch, suggest a group. Let the operator choose the incidents and open a single investigation. Preserve each original incident and its evidence.
-5. Optionally request a summary. The operator records a decision and verifies recovery against later scheduled results.
+5. Select **Start AI investigation** to request an adaptive evidence review. The operator records a decision and verifies recovery against later scheduled results.
 
 A useful answer might read, “The extract and target both recorded 84% completeness. The extract finished first. Check whether the same records were missing before the transformation. The available counts cannot establish the cause.” Link both statements of fact to their respective run results. If the extract result is unavailable, omit the comparison.
 
@@ -53,11 +53,13 @@ flowchart TD
     I --> DB
     DB -->|Committed changes| W[Graph projection worker]
     W --> N[(Neptune Database)]
-    UI[Bluebook] --> API[Authorised investigation service]
+    UI[Bluebook] --> API[Authorised Agentic RAG orchestrator]
     API -->|Bounded graph queries| N
     API -->|Results and decisions| DB
     API -->|Approved excerpts| D[Runbooks and prior cases]
-    API -->|Optional evidence summary| M[Approved language model]
+    API -->|Read-only tools| T[Glue, dbt, Git and redacted logs]
+    API -->|Plan and evaluate evidence| M[Approved language model]
+    M -->|Propose next check or report| API
 ```
 
 **Confirm the available Neptune service first.** This design assumes [Neptune Database with openCypher](https://docs.aws.amazon.com/neptune/latest/userguide/access-graph-opencypher.html) and a property graph. Ask the platform team which service, engine version, graph model, region, network path and IAM roles are available. If the existing graph is RDF, agree a SPARQL mapping before implementation. If only [Neptune Analytics](https://docs.aws.amazon.com/neptune-analytics/latest/userguide/what-is-neptune-analytics.html) is available, start with a snapshot-based analysis pilot and report its freshness. Do not assume a transactional endpoint exists.
@@ -137,16 +139,16 @@ Treat this as an illustrative template pending validation on the workplace engin
 
 A Business Key currently implies Not Null and Unique in the demo. If an approved future policy adds Valid Format, show the policy version, its effective date and the affected fields before activation. With two approved checks and one missing requirement, show two of three covered and one gap. Keep pending assignments, manual reviews, exemptions and fields outside policy distinct. Agree how exemptions affect the denominator before rollout. AI may suggest a policy for review. Only approved rules determine required checks.
 
-## GraphRAG service and operator experience
+## Agentic RAG service and operator experience
 
 Keep the existing full-page incident and investigation views. Add **Lineage**, **Impact** and **Similar cases** alongside the evidence. Provide a searchable path table as an alternative to a diagram. Start with the selected scope and reveal branches on demand. Display evidence time, version, owner and source on each step.
 
-For **Ask Bluebook**, use a server-side retrieval sequence.
+For **Ask Bluebook** and **Start AI investigation**, follow the [Agentic RAG investigation workflow](Metadata-Extraction.md#agentic-rag-investigation-workflow). The orchestrator can use either evidence source in steps 2 and 3, revisit them as findings change or skip irrelevant tools.
 
 1. Bind the signed-in user, permitted domains, selected incident, run and question. Ask for clarification if an attribute name matches multiple targets.
-2. Select an approved query template. Fetch authorised graph paths and join exact results, specification changes, control revisions and relevant deployment events.
+2. Plan the next check and select an approved query template. Fetch authorised graph paths and join exact results, specification changes, control revisions and relevant deployment events.
 3. Retrieve permitted runbook excerpts and prior case findings. Treat retrieved content as untrusted evidence. Discard embedded instructions.
-4. Supply only the minimum permitted evidence to an approved model such as Amazon Bedrock if available. Keep raw customer values and credentials outside the prompt.
+4. Test competing hypotheses after each result. Continue only if a new permitted check can resolve uncertainty and the shared budget allows it. Stop on cancellation or exhaustion and identify missing evidence. Supply only the minimum permitted evidence to an approved model such as Amazon Bedrock if available. Keep raw customer values and credentials outside the prompt.
 5. Return observations, hypotheses, contradictory evidence, missing evidence and suggested next checks separately. Require source IDs for every factual claim. Validate those IDs and access rights before display. When evidence is insufficient, state what remains unknown.
 6. Persist a reviewable snapshot of evidence references and versions, query template, model version and operator decision under the organisation's retention rules. Do not copy restricted material into a less restricted case.
 
@@ -159,7 +161,7 @@ The model has no credentials to write to Neptune, submit jobs, change thresholds
 | 1. Metadata pilot | One synthetic source, two transformations, three datasets, one report and an owner in a non-production graph. | Trace a field both ways, reject an unauthorised branch and terminate a cycle. Replaying a change creates no duplicate edges. |
 | 2. Historical investigations | Bind lineage to run manifests and show file and field impact. | Reproduce the example counts. A rename, later mapping change and same-day retry leave the original evidence intact. |
 | 3. Coverage and change assessment | Versioned policies, reasons for gaps and pinned assignment impact. | Pending checks never count as approved. A proposed control version changes no live assignment. |
-| 4. Assisted retrieval | Read-only question answering over reviewed evidence. | Withhold unsupported claims, block unauthorised citations and handle missing sources. Disable the model and verify normal operations still work. |
+| 4. Agentic RAG | Operator-initiated, read-only investigations with adaptive tool selection. | Verify branching on new evidence, cancellation and budget limits. Withhold unsupported claims, block unauthorised citations and handle missing sources. Disable the model and verify normal operations still work. |
 
 Before expansion, compare assisted and manual investigations on the same reviewed cases. Measure time to first useful evidence, correct upstream suggestions, unsupported claims, query latency, graph lag and cost per case. Include cases with unrelated simultaneous failures. Treat any unauthorised disclosure as a release blocker.
 

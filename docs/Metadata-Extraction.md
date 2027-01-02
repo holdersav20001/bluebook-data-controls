@@ -2,7 +2,7 @@
 
 **Design proposal for data engineers, maintainers, operators and implementation agents.** The examples are synthetic. The extractors, graph synchronisation, new screens and AI services described here are proposed additions to Bluebook. This document does not deploy them.
 
-**Recommendation.** Use the existing Glue PySpark and dbt estate to populate Amazon Neptune automatically. Start with structured artefacts and reproducible code analysis. Reconcile those findings with runtime observations. Use AI for difficult interpretations, document retrieval for written knowledge and GraphRAG for questions that span several connected systems.
+**Recommendation.** Use the existing Glue PySpark and dbt estate to populate Amazon Neptune automatically. Start with structured artefacts and reproducible code analysis. Reconcile those findings with runtime observations. Use **Agentic RAG** for incident investigations. The orchestrator decides which evidence to retrieve next from Neptune, operational results, code history and approved documents. Keep extraction, control evaluation and approvals independent of the agent.
 
 The goal is to let maintainers review exceptions and ambiguous mappings instead of documenting hundreds of jobs, thousands of attributes and their dependencies by hand. The companion [Neptune and GraphRAG proposal](Neptune-GraphRAG.md) describes how Bluebook could use this metadata for investigations, coverage, change assessment and governance.
 
@@ -14,6 +14,7 @@ The goal is to let maintainers review exceptions and ambiguous mappings instead 
 4. [Populating Amazon Neptune](#4-populating-amazon-neptune)
 5. [A worked example of the resulting graph](#5-a-worked-example-of-the-resulting-graph)
 6. [Choosing between deterministic extraction, AI, traditional RAG and GraphRAG](#6-choosing-between-deterministic-extraction-ai-traditional-rag-and-graphrag)
+   - [Agentic RAG investigation workflow](#agentic-rag-investigation-workflow)
 7. [Metadata provenance and reliability](#7-metadata-provenance-and-reliability)
 8. [Discovering existing data controls](#8-discovering-existing-data-controls)
 9. [Extending the Bluebook interface](#9-extending-the-bluebook-interface)
@@ -231,10 +232,12 @@ flowchart TD
     K --> O[(PostgreSQL metadata repository)]
     O -->|Committed metadata changes| N[(Amazon Neptune)]
     F --> P[Document retrieval index]
-    N --> Q[GraphRAG service]
+    N --> Q[Agentic RAG orchestrator]
     O --> Q
     P --> Q
-    Q --> R[Bluebook]
+    S[Authorised deployment and execution evidence] --> Q
+    Q -->|Cited findings| R[Bluebook]
+    R -->|Operator requests investigation| Q
 ```
 
 ### How to join the sources
@@ -293,7 +296,7 @@ The last question is especially valuable across a large organisation. Two fields
 
 ## 6. Choosing between deterministic extraction, AI, traditional RAG and GraphRAG
 
-**Use all four selectively.** Extraction establishes metadata. Retrieval finds evidence for a particular question. A language model can interpret or explain that evidence.
+**The agent coordinates four complementary techniques.** Extraction establishes metadata. Retrieval finds evidence for a particular question. A language model can interpret or explain that evidence.
 
 - **Deterministic extraction** reads APIs, structured artefacts, syntax trees and execution plans. Use it first for facts that can be reproduced.
 - **AI-assisted analysis** proposes interpretations of complex code, business intent and potential checks. Preserve the source and review status.
@@ -319,6 +322,63 @@ The last question is especially valuable across a large organisation. Two fields
 
 A dash means the technique is unnecessary for the recommended baseline. For an exact count or a list of dependencies, a database or graph query can return the answer directly. For “How did we resolve a similar incident?” start with document retrieval. For “Which prior incidents involved the same upstream source and affected regulatory reporting?” use graph traversal to narrow the cases before retrieving their findings.
 
+### Agentic RAG investigation workflow
+
+**Agentic RAG is the recommended investigation architecture.** A single orchestrator chooses a retrieval tool, evaluates what it learned and revises the plan. When it follows lineage in Neptune as part of that loop, the workflow is **Agentic GraphRAG**. Simple counts still use a direct query. A runbook lookup can finish after one search.
+
+An operator selects **Start AI investigation** on a full-page file or attribute incident. Bluebook shows the scope, planned checks, progress, evidence links and a Cancel action. Opening a record alone starts no agent work. For grouped incidents, keep each run and field distinct and request operator confirmation before expanding the case.
+
+```mermaid
+flowchart TD
+    A[Operator selects incident and question] --> B[Bind permissions, scope and run versions]
+    B --> C[Plan the next evidence check]
+    C --> D{Authorised and within budget?}
+    D -->|Yes| E[Call one read-only tool]
+    E --> F[Validate sources and compare explanations]
+    F --> G{Evidence sufficient?}
+    G -->|Yes| H[Prepare cited findings]
+    G -->|No, useful check remains| C
+    G -->|No further evidence| I[Report gaps and remaining uncertainty]
+    D -->|No| I
+    H --> J[Human review and decision]
+    I --> J
+```
+
+#### Specialist tools and responsibilities
+
+Start with one orchestrator and narrowly scoped tools. Consider separate specialist agents only if evaluation shows better results. Every specialist inherits the same permissions and shared investigation budget.
+
+| Responsibility | Read-only evidence and purpose |
+|---|---|
+| Metadata | Compare schema, classification, assignment, threshold and definition versions effective at the time of the run. |
+| Data quality | Query PostgreSQL or Athena for exact pass rates, denominators, failures, trends and comparable previous runs. |
+| Lineage | Follow reviewed Neptune mappings upstream for the selected field and batch. Flag unresolved paths. |
+| PySpark | Inspect the deployed Glue script, relevant library revisions, job metadata and redacted CloudWatch events. |
+| dbt | Check compiled SQL, manifest dependencies, test outcomes and invocation context. |
+| Change analysis | Compare approved Git revisions and deployment records. Verify which revision actually ran. |
+| Historical knowledge | Retrieve permitted runbooks and previous investigations using keyword or semantic search. |
+| Impact assessment | Trace downstream consumers and separate possible exposure from confirmed consumption. |
+| Evidence review | Check source references, challenge the leading hypothesis and identify missing or contradictory facts. |
+
+#### Worked example — net premium falls from 100% to 78%
+
+Suppose DC-006 reports a range failure on FACT_POLICY_CLEAN.NET_PREMIUM. All figures below are illustrative.
+
+1. **Establish comparability.** Verify assignment revisions, thresholds, row counts and batch windows. If the definition changed, compare the old and new rule before attributing the decline to the source data.
+2. **Choose the next branch.** With unchanged rules, trace the subtraction in Neptune. Gross premium remains at 100% and discount amount falls to 78%. Prioritise the discount path. If both inputs were healthy, inspect the downstream dbt expression and joins instead.
+3. **Test the hypothesis.** Check the Glue run and deployed Git revision. A change to discount conversion yesterday is relevant only if that revision ran before the deterioration. A matching pass rate alone cannot establish that the same rows failed.
+4. **Look for counterevidence.** Compare a successful batch using the same revision, review a similar case from six months earlier and check for a source format change. If no authorised row comparison exists, say so.
+5. **Assess impact.** Suppose Neptune identifies six datasets, three regulatory reports and two business processes. List these as potential dependencies until manifests confirm which ones consumed the affected batch.
+6. **Return a recommendation.** Review the conversion change before modifying DC-006. Cite the control results, lineage path, job run, code comparison and earlier case. Leave the cause unconfirmed until a human reviews the evidence.
+
+#### Stopping rules and evidence contract
+
+- The service binds the authenticated user, incident IDs, allowed datasets, time window and original versions. The model chooses among named tools with validated parameters. It cannot supply arbitrary SQL, openCypher, shell commands or credentials.
+- Proposed pilot limits are 12 tool calls, three graph hops per traversal and 90 seconds per investigation. Enforce the first applicable limit on the server, count retries and stop on cancellation. Tune these values after measuring the pilot.
+- Stop when the question has a supported answer and plausible alternatives have been checked, or when no permitted check can add evidence. Do not repeat an identical query against unchanged inputs. If a tool fails, return partial findings and identify the missing check.
+- Each tool returns source IDs, source versions, observation times, scope and a completeness indicator. Recheck permissions before rendering. Suppress unsupported claims and do not reveal the existence or counts of inaccessible records.
+- The report separates verified observations, hypotheses, evidence against them, missing evidence, potential and confirmed impact, and next actions. Preserve a reviewable log of tool names, sanitised inputs, evidence references, model version and stop reason. Human reviewers record decisions separately.
+
 ### Recommended technology stack
 
 | Component | Technology to consider |
@@ -331,12 +391,13 @@ A dash means the technique is unnecessary for the recommended baseline. For an e
 | Metadata repository | PostgreSQL |
 | Knowledge graph | Amazon Neptune |
 | Graph query language | openCypher for a compatible property graph |
+| Investigation orchestration | Server-side Agentic RAG service with scoped, read-only tools and a shared budget |
 | AI models | Amazon Bedrock, if available and approved |
 | Document retrieval | OpenSearch or PostgreSQL with pgvector |
 | Scheduling | Amazon EventBridge |
 | Raw metadata archive | Amazon S3 with restricted access |
 
-Build a purpose-specific retrieval service around Neptune. Evaluate the [Microsoft GraphRAG framework](https://microsoft.github.io/graphrag/) if document-derived entities or summaries across many documents become important. Bluebook already has structured relationships that can be queried directly.
+Build a purpose-specific Agentic RAG service around Neptune and the operational evidence stores. Evaluate the [Microsoft GraphRAG framework](https://microsoft.github.io/graphrag/) if document-derived entities or summaries across many documents become important. Bluebook already has structured relationships that can be queried directly.
 
 ### Evidence and access boundaries
 
@@ -514,7 +575,7 @@ Use EventBridge for scheduled collection or event routing where appropriate. Do 
 | 6 | Discover embedded data controls and business rules |
 | 7 | Introduce AI-assisted interpretation and metadata approval |
 | 8 | Introduce traditional RAG for documentation and historical investigations |
-| 9 | Introduce GraphRAG for root cause analysis and impact assessment |
+| 9 | Introduce Agentic RAG for operator-initiated investigations. Combine Neptune traversal, exact result queries and document retrieval with adaptive planning and evidence review. |
 
 ### Pilot scope
 
@@ -535,12 +596,15 @@ Have engineers manually verify a reference set of expected source-to-target mapp
 | Reconcile a disagreement | Conflicting evidence remains visible until reviewed. |
 | Ask about an earlier incident | The answer cites accessible source records and distinguishes hypotheses from confirmed causes. |
 | Deny access to a source | Restricted paths, counts, document excerpts and cached answers remain protected. |
+| Change the evidence mid-investigation | A deteriorating input directs the next check upstream. Healthy inputs direct it to the downstream transformation. |
+| Exhaust a budget or cancel | Calls stop, partial evidence stays labelled and no decision is made automatically. |
+| Receive a misleading runbook instruction | Ignore embedded instructions and continue using only authorised tools. |
 | Disable Neptune or AI | Core control processing and incident review continue. Incomplete analysis is labelled. |
 
 Measure mapping precision and recall against the reviewed set, unresolved rates by connector, runtime coverage, review effort, extraction latency, graph lag and cost per job. Measure investigation time and unsupported claims separately. Agree targets with data owners before scaling. Treat unauthorised disclosure as a release blocker.
 
 ### Overall recommendation
 
-**Automated metadata extraction → governed metadata repository → Amazon Neptune → GraphRAG → Bluebook.**
+**Automated metadata extraction → governed metadata repository → Amazon Neptune → Agentic RAG investigations → Bluebook.**
 
-Deliver the inventory, traceable lineage and embedded-control catalogue first. These provide operational value even if AI access is restricted. Then add document search and graph-assisted explanations where they improve investigation outcomes. Much of the required knowledge already exists in code, configuration and execution history. The work is to extract it, connect it, version it and make it available with evidence.
+Deliver the inventory, traceable lineage and embedded-control catalogue first. These provide operational value even if AI access is restricted. Then compare Agentic RAG with fixed retrieval on the same cases. Measure evidence quality, tool calls, latency and cost before widening access. Much of the required knowledge already exists in code, configuration and execution history. The work is to extract it, connect it, version it and make it available with evidence.

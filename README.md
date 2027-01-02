@@ -2,9 +2,9 @@
 
 [UI specification (PDF)](docs/Bluebook-UI-Specification.pdf) · [Agent instructions (plain text)](docs/Bluebook-UI-Specification.txt) · [Reference screens](reference/)
 
-[Amazon Neptune and GraphRAG design proposal](docs/Neptune-GraphRAG.md) — Attribute lineage, incident investigation, policy coverage and a staged implementation plan.
+[Amazon Neptune and Agentic RAG design proposal](docs/Neptune-GraphRAG.md) — Attribute lineage, incident investigation, policy coverage and a staged implementation plan.
 
-[Automated metadata discovery from AWS Glue, PySpark and dbt](docs/Metadata-Extraction.md) — Extraction methods, OpenLineage, Neptune ingestion, AI and retrieval choices, embedded controls and a 20-workload pilot.
+[Automated metadata discovery from AWS Glue, PySpark and dbt](docs/Metadata-Extraction.md) — Extraction methods, OpenLineage, Neptune ingestion, [Agentic RAG investigation workflow](docs/Metadata-Extraction.md#agentic-rag-investigation-workflow), embedded controls and a 20-workload pilot.
 
 ![Bluebook dataset incidents](reference/02-incidents.png)
 
