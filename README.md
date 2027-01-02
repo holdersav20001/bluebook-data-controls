@@ -1,5 +1,7 @@
 # Bluebook V2 • Full reference edition
 
+[Enterprise architecture and functional design specification](docs/enterprise/README.md) - 15 linked chapters, 23 requirements, acceptance cases and the workplace implementation roadmap.
+
 [Platform review and enterprise design priorities](docs/Platform-Review.md) — 20 recommendations, the proposed target architecture and the 15-document plan for the next design phase.
 
 [UI specification (PDF)](docs/Bluebook-UI-Specification.pdf) · [Agent instructions (plain text)](docs/Bluebook-UI-Specification.txt) · [Reference screens](reference/)
