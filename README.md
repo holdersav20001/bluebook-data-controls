@@ -2,6 +2,8 @@
 
 [UI specification (PDF)](docs/Bluebook-UI-Specification.pdf) · [Agent instructions (plain text)](docs/Bluebook-UI-Specification.txt) · [Reference screens](reference/)
 
+[Amazon Neptune and GraphRAG design proposal](docs/Neptune-GraphRAG.md) — Attribute lineage, incident investigation, policy coverage and a staged implementation plan.
+
 ![Bluebook dataset incidents](reference/02-incidents.png)
 
 Start with [START-HERE.md](START-HERE.md) and [DESIGN.md](DESIGN.md). Clone the repository or extract the complete directory to a writable, isolated folder. The local demo requires Node.js 24 and a modern browser. It uses built-in SQLite, local fonts and generated data. No npm install, Python, network access or AWS credentials are needed to run it.
