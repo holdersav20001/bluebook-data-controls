@@ -1,5 +1,7 @@
 # Knowledge graphs and GraphRAG for Bluebook
 
+For the full ingestion design, see [Automated metadata discovery from AWS Glue, PySpark and dbt](Metadata-Extraction.md). It covers static and runtime extraction, provenance, embedded controls and the pilot plan.
+
 **Status** — Architecture proposal for review. No cloud resources or AI services are configured by this document. All examples are synthetic.
 
 **Recommendation** — Start with Amazon Neptune Database to answer one operational question reliably. When a field deteriorates, which upstream fields could explain it, and which reports may be affected? Show operators the evidence path before introducing AI summaries.
